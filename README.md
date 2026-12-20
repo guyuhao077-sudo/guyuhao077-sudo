@@ -1,0 +1,44 @@
+# Gu Yuhao — Quantitative Research & Financial Systems Engineering
+
+**Live Flagship Lab:** [guyuhao077-sudo.github.io](https://guyuhao077-sudo.github.io/) · **Open-Source Linter:** [backtest-pit-doctor](https://github.com/guyuhao077-sudo/backtest-pit-doctor)
+
+Deterministic financial engines, strict point-in-time backtesting hygiene, market microstructure simulation, optimal execution, extreme-value tail risk, and portfolio optimization — built with bit-exact cross-language verification and zero external CDN dependencies.
+
+---
+
+## Flagship Interactive Engineering Lab (`guyuhao077-sudo.github.io`)
+
+| # | Module | Verified Engineering Benchmarks & Scope |
+| :- | :--- | :--- |
+| 01 | [**Flagship Swiss Editorial + WebGL2 3D SVI Volatility Surface**](https://guyuhao077-sudo.github.io/) | Raw WebGL2 shader Gatheral SVI surface, interactive skew/smile calibration, zero-CDN static architecture |
+| 02 | [**Rust Price-Time LOB + Avellaneda–Stoikov Market Maker**](https://guyuhao077-sudo.github.io/14-lob-market-maker/lob_simulator.html) | `34.2M ops/s` native Rust matching engine, `15.2M ops/s` browser engine, `3.73e-13` cross-language parity |
+| 03 | [**Almgren–Chriss Optimal Execution & Order Slicing Lab**](https://guyuhao077-sudo.github.io/17-almgren-chriss-execution/execution_lab.html) | `TWAP / VWAP / POV / AC` trajectory & efficient-frontier PK, `1.14e-13` Python–JS solver parity |
+| 04 | [**Backtest PIT Doctor — AST Lookahead Linter & DSR/MinTRL Studio**](https://guyuhao077-sudo.github.io/15-pit-doctor-oss/pit_doctor_studio.html) | `20/20` adversarial lookahead benchmark (`F1 1.000`), Bailey–López de Prado DSR/MinTRL `5.55e-17` parity |
+| 05 | [**Whole-Share MILP Optimizer & 5-Sleeve Exact ERC**](https://guyuhao077-sudo.github.io/16-portfolio-optimizer/portfolio_optimizer.html) | `$25K` whole-share cash drag `19.59% -> 0.01%`, exact 5-sleeve Equal Risk Contribution on Pre-2020 historical data |
+| 06 | [**Institutional EVT Macro Risk Overlay & Brinson/Perold Attribution Labs**](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html) | POT-GPD tail risk ([EVT Lab](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html)), Brinson–Fachler & Perold shortfall ([Attribution Lab](https://guyuhao077-sudo.github.io/19-attribution-shortfall-lab/attribution_lab.html)), and engineering notes ([Technical Essays](https://guyuhao077-sudo.github.io/20-technical-essays/essays.html)) |
+
+---
+
+## Open-Source Packages
+
+### [`backtest-pit-doctor`](https://github.com/guyuhao077-sudo/backtest-pit-doctor)
+
+Zero-dependency Python AST lookahead bias linter and Bailey–López de Prado Deflated Sharpe Ratio (`DSR`) / Minimum Track Record Length (`MinTRL`) statistical gate. Ships with a standalone `pit-doctor` CLI, a `pre-commit` hook, and a reusable GitHub Action for CI enforcement.
+
+```bash
+pip install git+https://github.com/guyuhao077-sudo/backtest-pit-doctor.git
+pit-doctor path/to/strategy.py
+```
+
+---
+
+## Engineering Principles
+
+- **Strict Point-in-Time Causality** — Every public exhibit and research benchmark enforces causal `d-1` / filing-date availability on isolated Pre-2020 datasets; lookahead leakage is audited statically via AST rules and dynamically via perturbation invariants.
+- **Cross-Language Bit-Exact Parity (`< 1e-10`)** — Reference Rust and Python numerical kernels are verified head-to-head against browser runtimes to near-machine-epsilon tolerance (`3.73e-13` LOB, `1.14e-13` execution, `5.55e-17` DSR) rather than illustrative toy approximations.
+- **Zero-CDN Reproducibility** — Every interactive lab compiles into self-contained static HTML/JS/WebGL2 artifacts with zero third-party script or font CDNs, deterministic seeds, and fail-closed test and sanitization gates.
+
+---
+
+> 专注于量化研究系统架构、点时（PIT）防泄露工程、微观结构撮合与最优执行的开源工具与交互式实验。\
+> 全部公开演示均基于 2020 年前公开历史样本或确定性仿真构建，零外部 CDN 依赖，支持离线可复现核验。
