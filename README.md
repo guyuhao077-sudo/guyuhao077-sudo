@@ -1,6 +1,6 @@
 # Gu Yuhao — Quantitative Research & Financial Systems Engineering
 
-**Live Flagship Lab (29 Systems):** [guyuhao077-sudo.github.io](https://guyuhao077-sudo.github.io/) · **OSS Packages:** [backtest-pit-doctor](https://github.com/guyuhao077-sudo/backtest-pit-doctor) · [rust-lob-avellaneda-stoikov](https://github.com/guyuhao077-sudo/rust-lob-avellaneda-stoikov)
+**Live Flagship Lab (32 Systems · 5 Desks):** [guyuhao077-sudo.github.io](https://guyuhao077-sudo.github.io/) · **30s Portfolio CV:** [PDF-Ready Overview](https://guyuhao077-sudo.github.io/29-portfolio-cv/portfolio_cv.html) · **OSS Matrix:** [backtest-pit-doctor](https://github.com/guyuhao077-sudo/backtest-pit-doctor) · [rust-lob-avellaneda-stoikov](https://github.com/guyuhao077-sudo/rust-lob-avellaneda-stoikov) · [whole-share-milp](https://github.com/guyuhao077-sudo/whole-share-milp)
 
 Deterministic financial engines, strict point-in-time backtesting hygiene, market microstructure simulation, optimal execution, extreme-value tail risk, and portfolio optimization — built with bit-exact cross-language verification and zero external CDN dependencies.
 
@@ -22,6 +22,8 @@ Deterministic financial engines, strict point-in-time backtesting hygiene, marke
 | 10 | [**Pre-Trade Risk Firewall, Reg-T Margin Cliff & T+1 Three-Way Recon**](https://guyuhao077-sudo.github.io/24-pretrade-risk-recon/risk_firewall_lab.html) | 7-gate order firewall + Kill-Switch, exact Reg-T vs Portfolio Margin liquidation cliff (`5.55e-17`), 3-way T+1 break finder |
 | 11 | [**Fixed Income · NSS Yield Curve, KRD, Carry/Roll-Down & 60/40 Stress**](https://guyuhao077-sudo.github.io/25-fixed-income-yield-curve/yield_curve_lab.html) | Exact KRD sum (`5.7e-6`), Carry+Roll (`6.9e-18`), Pre-2020 `SPY/TLT` `-0.43 -> +0.45` Double-Kill stress (`3.98e-13` parity) |
 | 12 | [**Statistical Arbitrage · Cointegration (OU) & Causal `t-1` Kalman Pairs**](https://guyuhao077-sudo.github.io/26-stat-arb-kalman-pairs/stat_arb_lab.html) | 6 real Pre-2020 pairs (`IWM/MDY` 1% coint, `HON/GE` breakdown), strict `t-1` Kalman (`Δ=0.0`), stress SL `-81.8% -> -4.3%` |
+| 13 | [**Commodities Futures Roll Yield & Cross-Asset CTA Trend (TSMOM)**](https://guyuhao077-sudo.github.io/27-commodities-cta-trend/commodities_cta_lab.html) | WTI contango `-18.2%/yr` roll bleed (`1.11e-16` err), causal `t-1` CTA 2008 Crisis Alpha `+20.01%` (`4.55e-13` parity) |
+| 14 | [**FinML Anti-Leakage · Triple-Barrier, Meta-Labeling & Purged K-Fold**](https://guyuhao077-sudo.github.io/28-finml-triple-barrier/finml_lab.html) | Zero-overlap Purged CV (`0.798 -> 0.507` leak caught), Clustered MDA vs `-67%` substitution collapse (`8.88e-16` parity) |
 
 ---
 
@@ -34,6 +36,15 @@ Zero-dependency pure-`std` Rust Price-Time Priority FIFO Limit Order Book (`34M 
 ```bash
 cargo test --release
 cargo run --release -- --bench 200000
+```
+
+### [`whole-share-milp`](https://github.com/guyuhao077-sudo/whole-share-milp)
+
+Small-capital whole-share integer portfolio optimizer (SciPy HiGHS MILP + zero-dependency Greedy TE-Min fallback) with strict halted-symbol `frozen_weight` protection (`delta = 0`), compressing `$25K` 30-stock cash drag from `20.34% -> 0.016%` (`6/6` CI green across Python 3.9–3.12).
+
+```bash
+pip install git+https://github.com/guyuhao077-sudo/whole-share-milp.git
+whole-share-milp demo --budget 25000
 ```
 
 ### [`backtest-pit-doctor`](https://github.com/guyuhao077-sudo/backtest-pit-doctor)
