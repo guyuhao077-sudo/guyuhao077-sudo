@@ -1,6 +1,6 @@
 # Gu Yuhao — Quantitative Research & Financial Systems Engineering
 
-**Live Flagship Lab:** [guyuhao077-sudo.github.io](https://guyuhao077-sudo.github.io/) · **Open-Source Linter:** [backtest-pit-doctor](https://github.com/guyuhao077-sudo/backtest-pit-doctor)
+**Live Flagship Lab (29 Systems):** [guyuhao077-sudo.github.io](https://guyuhao077-sudo.github.io/) · **OSS Packages:** [backtest-pit-doctor](https://github.com/guyuhao077-sudo/backtest-pit-doctor) · [rust-lob-avellaneda-stoikov](https://github.com/guyuhao077-sudo/rust-lob-avellaneda-stoikov)
 
 Deterministic financial engines, strict point-in-time backtesting hygiene, market microstructure simulation, optimal execution, extreme-value tail risk, and portfolio optimization — built with bit-exact cross-language verification and zero external CDN dependencies.
 
@@ -15,15 +15,26 @@ Deterministic financial engines, strict point-in-time backtesting hygiene, marke
 | 03 | [**Almgren–Chriss Optimal Execution & Order Slicing Lab**](https://guyuhao077-sudo.github.io/17-almgren-chriss-execution/execution_lab.html) | `TWAP / VWAP / POV / AC` trajectory & efficient-frontier PK, `1.14e-13` Python–JS solver parity |
 | 04 | [**Backtest PIT Doctor — AST Lookahead Linter & DSR/MinTRL Studio**](https://guyuhao077-sudo.github.io/15-pit-doctor-oss/pit_doctor_studio.html) | `20/20` adversarial lookahead benchmark (`F1 1.000`), Bailey–López de Prado DSR/MinTRL `5.55e-17` parity |
 | 05 | [**Whole-Share MILP Optimizer & 5-Sleeve Exact ERC**](https://guyuhao077-sudo.github.io/16-portfolio-optimizer/portfolio_optimizer.html) | `$25K` whole-share cash drag `19.59% -> 0.01%`, exact 5-sleeve Equal Risk Contribution on Pre-2020 historical data |
-| 06 | [**Institutional EVT Macro Risk Overlay & Brinson/Perold Attribution Labs**](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html) | POT-GPD tail risk ([EVT Lab](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html)), Brinson–Fachler & Perold shortfall ([Attribution Lab](https://guyuhao077-sudo.github.io/19-attribution-shortfall-lab/attribution_lab.html)), and engineering notes ([Technical Essays](https://guyuhao077-sudo.github.io/20-technical-essays/essays.html)) |
+| 06 | [**Institutional EVT Macro Risk Overlay, Brinson Attribution & Essays (Vol. I–VIII)**](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html) | POT-GPD tail risk ([EVT Lab](https://guyuhao077-sudo.github.io/18-evt-macro-risk-engine/evt_risk_lab.html)), Brinson–Fachler & Perold shortfall ([Attribution Lab](https://guyuhao077-sudo.github.io/19-attribution-shortfall-lab/attribution_lab.html)), and 8 interactive essays ([Vol. I–VIII](https://guyuhao077-sudo.github.io/20-technical-essays/essays.html)) |
 | 07 | [**Dynamic Delta-Hedging, Gamma Scalping & SVI No-Arbitrage Lab**](https://guyuhao077-sudo.github.io/21-dynamic-delta-hedging/delta_hedging_lab.html) | 200-path MC (`Delta-Band` cuts std `-19%` & rebals `-29%`), Durrleman butterfly & calendar arb, `6.57e-14` parity |
 | 08 | [**Cross-Sectional Factor Diagnostics & Barra Constrained Convex QP**](https://guyuhao077-sudo.github.io/22-factor-barra-optimizer/factor_barra_lab.html) | 52 Pre-2020 US stocks × 7 sectors, Q1–Q5 RankIC decay, real-time ADMM Beta/Sector-neutral L1 QP (`4.04e-09` vs SciPy) |
 | 09 | [**CPCV Overfitting Probability (PBO), Causal HMM & Dirty-Data Traps**](https://guyuhao077-sudo.github.io/23-cpcv-hmm-validation/cpcv_hmm_lab.html) | `C(S,S/2)` purged PBO, strict `t-1` causal HMM (`Δ=0.0` vs leaky `+31d` cheat), survivorship/SEC restatement forensics |
 | 10 | [**Pre-Trade Risk Firewall, Reg-T Margin Cliff & T+1 Three-Way Recon**](https://guyuhao077-sudo.github.io/24-pretrade-risk-recon/risk_firewall_lab.html) | 7-gate order firewall + Kill-Switch, exact Reg-T vs Portfolio Margin liquidation cliff (`5.55e-17`), 3-way T+1 break finder |
+| 11 | [**Fixed Income · NSS Yield Curve, KRD, Carry/Roll-Down & 60/40 Stress**](https://guyuhao077-sudo.github.io/25-fixed-income-yield-curve/yield_curve_lab.html) | Exact KRD sum (`5.7e-6`), Carry+Roll (`6.9e-18`), Pre-2020 `SPY/TLT` `-0.43 -> +0.45` Double-Kill stress (`3.98e-13` parity) |
+| 12 | [**Statistical Arbitrage · Cointegration (OU) & Causal `t-1` Kalman Pairs**](https://guyuhao077-sudo.github.io/26-stat-arb-kalman-pairs/stat_arb_lab.html) | 6 real Pre-2020 pairs (`IWM/MDY` 1% coint, `HON/GE` breakdown), strict `t-1` Kalman (`Δ=0.0`), stress SL `-81.8% -> -4.3%` |
 
 ---
 
 ## Open-Source Packages
+
+### [`rust-lob-avellaneda-stoikov`](https://github.com/guyuhao077-sudo/rust-lob-avellaneda-stoikov)
+
+Zero-dependency pure-`std` Rust Price-Time Priority FIFO Limit Order Book (`34M ops/s`, `0.029 μs/order`) & Avellaneda–Stoikov optimal market maker with exact 3-component P&L reconciliation (`< 3e-14`) and bit-exact cross-language browser parity (`3.73e-13`).
+
+```bash
+cargo test --release
+cargo run --release -- --bench 200000
+```
 
 ### [`backtest-pit-doctor`](https://github.com/guyuhao077-sudo/backtest-pit-doctor)
 
